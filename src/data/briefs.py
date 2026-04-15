@@ -1,8 +1,7 @@
 """Pre-built brand briefs for demo purposes.
 
 These are designed to sound like real client requests — the kind of brief
-a marketing manager at Xbox or Riot would actually write. Julian sees
-these first in the demo, so they need to feel authentic.
+a marketing manager at Xbox or Riot would actually write.
 """
 
 from src.data.schemas import BrandBrief, CampaignGoal, Niche, Platform
