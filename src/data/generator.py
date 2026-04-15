@@ -237,7 +237,7 @@ def generate_influencer(
     audience = _generate_audience(archetype, rng)
 
     return Influencer(
-        id=str(uuid.uuid4()),
+        id=str(uuid.UUID(int=rng.getrandbits(128))),
         handle=handle,
         name=name,
         bio=bio,
