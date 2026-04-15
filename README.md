@@ -4,6 +4,10 @@ AI-powered brand-creator matching system that takes a campaign brief and returns
 
 Built as a focused demonstration of recommendation system architecture: two-stage retrieval (semantic embeddings → learned re-ranking), multi-dimensional feature engineering, and domain-fluent explainability.
 
+<p align="center">
+  <img src="screenshots/matched_creators.png" alt="Ranked creator matches with AI-generated match analysis" width="800"/>
+</p>
+
 ## Quick Start
 
 ```bash
@@ -29,7 +33,21 @@ Brand Brief → Semantic Retrieval → Feature Engineering → Re-Ranking → Ex
 
 4. **Explainability** — Gemini generates marketing-native explanations that reference specific audience demographics, engagement benchmarks, and risk factors. Sounds like a strategist, not a model.
 
-## Sample Output
+## Demo
+
+**Enter a campaign brief** — select from 10 pre-built briefs or write your own.
+
+<img src="screenshots/brief_input.png" alt="Campaign brief input with Xbox Starfield preset loaded" width="800"/>
+
+**Get ranked matches** — each with an AI-generated explanation that reads like a strategist wrote it, not a model.
+
+<img src="screenshots/matched_creators.png" alt="Top creator match with expanded match analysis" width="800"/>
+
+**Inspect the data** — distribution validation, evaluation metrics, and honest limitations.
+
+<img src="screenshots/model_transparency.png" alt="Data quality charts and distribution validation" width="800"/>
+
+### Sample Match Explanation
 
 **Xbox RPG Campaign → Top Match:**
 
@@ -70,7 +88,7 @@ src/
 
 | Metric | Embedding-Only | Re-Ranker | Delta |
 |--------|---------------|-----------|-------|
-| Mean NDCG@10 | 0.9412 | 0.9604 | +0.0192 |
+| Mean NDCG@10 | 0.9439 | 0.9724 | +0.0285 |
 | Mean Precision@10 | 1.0000 | 1.0000 | +0.0000 |
 
 *Evaluated on synthetic data. Validates pipeline correctness, not production performance.*
