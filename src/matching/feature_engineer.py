@@ -121,7 +121,12 @@ def compute_features(brief: BrandBrief, influencer: Influencer, content_similari
         distance = abs(influencer.followers - ideal_mid) / ideal_mid
         f_reach_efficiency = max(0.1, 1.0 - distance * 0.5)
     else:
-        f_reach_efficiency = min(1.0, influencer.followers / 500_000)
+        # Without a target range, mid-tier creators (100K-500K) are most
+        # cost-efficient. Score peaks at 250K and decays for very small
+        # or very large accounts.
+        ideal = 250_000
+        ratio = influencer.followers / ideal
+        f_reach_efficiency = max(0.1, 1.0 - abs(1.0 - ratio) * 0.3)
 
     # 8. Audience freshness — combines growth rate and sponsored saturation
     # High growth + low sponsored = fresh audience
