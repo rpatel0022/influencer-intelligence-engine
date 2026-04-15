@@ -13,16 +13,4 @@ data/embeddings/*.npy
 .DS_Store
 .env
 *.log
-
-# Private planning & research
-PROJECT_PLAN.md
-docs/project_onboarding.md
-onboarding.md
-ayzenberg_research.md
 *.pdf
-AI_Engineer.txt
-AI_Integration_Specialist.txt
-.claude/
-
-# Working screenshots (only keep final 3 for README)
-screenshots/0*

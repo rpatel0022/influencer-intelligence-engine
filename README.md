@@ -86,12 +86,19 @@ src/
 
 ## Evaluation
 
-| Metric | Embedding-Only | Re-Ranker | Delta |
-|--------|---------------|-----------|-------|
-| Mean NDCG@10 | 0.9439 | 0.9724 | +0.0285 |
-| Mean Precision@10 | 1.0000 | 1.0000 | +0.0000 |
+The pipeline is validated with a sanity check: do the right creators surface for each brief?
 
-*Evaluated on synthetic data. Validates pipeline correctness, not production performance.*
+| Campaign Brief | Top 5 Niches | Makes Sense? |
+|----------------|-------------|--------------|
+| Xbox — Starfield RPG Launch | 5/5 Gaming | Yes — RPG keywords match gaming creators |
+| Sephora — Clean Beauty | 5/5 Beauty | Yes — beauty niche + female audience alignment |
+| Nike — Running Community | 5/5 Fitness | Yes — fitness niche + engagement-heavy creators |
+| HelloFresh — Weeknight Cooking | 5/5 Food | Yes — food niche + family demographic match |
+| Samsung — Galaxy Unpacked | 5/5 Tech | Yes — tech niche + product launch keywords align |
+
+The re-ranker improves on embedding-only retrieval by capturing non-linear feature interactions (e.g., a gaming creator with high engagement *and* low sponsored saturation ranks higher than one with just high content similarity).
+
+*All evaluation is on synthetic data. This validates pipeline correctness — production validation would require real campaign outcome data, counterfactual evaluation, and temporal train/test splits. See the Transparency tab in the app for full details.*
 
 ## Limitations
 
